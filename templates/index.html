@@ -8,9 +8,9 @@
         body {
             font-family: Arial, sans-serif;
             background-color: #f4f6f9;
-            text-align: center;
             margin: 0;
             padding: 0;
+            text-align: center;
         }
 
         .header {
@@ -20,7 +20,7 @@
         }
 
         .container {
-            width: 70%;
+            width: 75%;
             margin: 30px auto;
             background: white;
             padding: 25px;
@@ -30,17 +30,20 @@
 
         input {
             width: 70%;
-            padding: 10px;
+            padding: 12px;
             font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid gray;
         }
 
         button {
-            padding: 10px 20px;
+            padding: 12px 20px;
             background-color: #003366;
             color: white;
             border: none;
             cursor: pointer;
             margin-top: 10px;
+            border-radius: 5px;
         }
 
         button:hover {
@@ -55,19 +58,48 @@
             border-radius: 5px;
         }
 
-        .safe {
-            color: green;
+        .safe-box {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 5px;
             font-weight: bold;
         }
 
-        .phishing {
-            color: red;
+        .suspicious-box {
+            background: #fff3cd;
+            color: #856404;
+            padding: 12px;
+            border-radius: 5px;
             font-weight: bold;
         }
 
-        .suspicious {
-            color: orange;
+        .phishing-box {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 5px;
             font-weight: bold;
+        }
+
+        progress {
+            width: 100%;
+            height: 25px;
+        }
+
+        .features {
+            text-align: left;
+            margin-top: 20px;
+            background: #eef3f8;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        footer {
+            margin-top: 30px;
+            background: #003366;
+            color: white;
+            padding: 15px;
         }
     </style>
 </head>
@@ -76,15 +108,11 @@
 
     <div class="header">
 
-        <h1>Python-Based Phishing Website Detection System</h1>
+        <h1>🛡️ Python-Based Phishing Website URL Detection System</h1>
 
-        <h3>
-            Department of Cyber Security
-        </h3>
+        <h3>Department of Cyber Security</h3>
 
-        <p>
-            Developed By: USMAN UMAR USMAN
-        </p>
+        <p>Developed By: USMAN UMAR USMAN</p>
 
     </div>
 
@@ -98,9 +126,7 @@
 
             <br>
 
-            <button type="submit">
-                Analyze URL
-            </button>
+            <button type="submit">Analyze URL</button>
 
         </form>
 
@@ -114,38 +140,70 @@
 
             <p><strong>Scan Time:</strong> {{ scan_time }}</p>
 
-            <p><strong>Score:</strong> {{ score }}</p>
-            <h3>Reasons:</h3>
+            <p><strong>Risk Score:</strong> {{ score }}/10</p>
+
+            <progress value="{{ score }}" max="10"></progress>
+
+            <br><br>
+
+            {% if result == "PHISHING WEBSITE" %}
+
+            <div class="phishing-box">
+                🔴 PHISHING WEBSITE
+            </div>
+
+            {% elif result == "SUSPICIOUS WEBSITE" %}
+
+            <div class="suspicious-box">
+                🟠 SUSPICIOUS WEBSITE
+            </div>
+
+            {% else %}
+
+            <div class="safe-box">
+                🟢 SAFE WEBSITE
+            </div>
+
+            {% endif %}
+
+            <h3>Reasons Detected</h3>
 
             <ul>
                 {% for reason in reasons %}
                 <li>{{ reason }}</li>
                 {% endfor %}
             </ul>
-            <p>
-                <strong>Result:</strong>
-
-                {% if result == "PHISHING WEBSITE" %}
-
-                <span class="phishing">{{ result }}</span>
-
-                {% elif result == "SUSPICIOUS WEBSITE" %}
-
-                <span class="suspicious">{{ result }}</span>
-
-                {% else %}
-
-                <span class="safe">{{ result }}</span>
-
-                {% endif %}
-
-            </p>
 
         </div>
 
         {% endif %}
 
+        <div class="features">
+
+            <h3>Detection Features Used</h3>
+
+            <ul>
+                <li>Keyword Analysis (login, verify, secure, bank)</li>
+                <li>HTTPS Verification</li>
+                <li>IP Address Detection</li>
+                <li>URL Length Analysis</li>
+                <li>Subdomain Analysis</li>
+                <li>Special Character Detection (@)</li>
+            </ul>
+
+        </div>
+
     </div>
+
+    <footer>
+
+        <p>
+            Final Year Project 2026 <br>
+            Department of Cyber Security <br>
+            Al-Ansar University Maiduguri
+        </p>
+
+    </footer>
 
 </body>
 
