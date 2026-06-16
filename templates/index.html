@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Phishing Website Detection System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background-color: #003366;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            width: 70%;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        input {
+            width: 70%;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #003366;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #0055aa;
+        }
+
+        .report {
+            text-align: left;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f2f2f2;
+            border-radius: 5px;
+        }
+
+        .safe {
+            color: green;
+            font-weight: bold;
+        }
+
+        .phishing {
+            color: red;
+            font-weight: bold;
+        }
+
+        .suspicious {
+            color: orange;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+
+        <h1>Python-Based Phishing Website Detection System</h1>
+
+        <h3>
+            Department of Cyber Security
+        </h3>
+
+        <p>
+            Developed By: USMAN UMAR USMAN
+        </p>
+
+    </div>
+
+    <div class="container">
+
+        <h2>URL Analysis Portal</h2>
+
+        <form method="POST">
+
+            <input type="text" name="url" placeholder="Enter URL here" required>
+
+            <br>
+
+            <button type="submit">
+                Analyze URL
+            </button>
+
+        </form>
+
+        {% if result %}
+
+        <div class="report">
+
+            <h2>Analysis Report</h2>
+
+            <p><strong>URL:</strong> {{ url }}</p>
+
+            <p><strong>Scan Time:</strong> {{ scan_time }}</p>
+
+            <p><strong>Score:</strong> {{ score }}</p>
+            <h3>Reasons:</h3>
+
+            <ul>
+                {% for reason in reasons %}
+                <li>{{ reason }}</li>
+                {% endfor %}
+            </ul>
+            <p>
+                <strong>Result:</strong>
+
+                {% if result == "PHISHING WEBSITE" %}
+
+                <span class="phishing">{{ result }}</span>
+
+                {% elif result == "SUSPICIOUS WEBSITE" %}
+
+                <span class="suspicious">{{ result }}</span>
+
+                {% else %}
+
+                <span class="safe">{{ result }}</span>
+
+                {% endif %}
+
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
